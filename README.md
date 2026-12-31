@@ -8,6 +8,19 @@
 
 ---
 
+## 控制台预览
+
+![autodl-monitor 控制台总览](docs/assets/dashboard-overview.png)
+
+<details>
+<summary>查看更多：多卡 GPU 实时监控与转发日志视图</summary>
+
+![autodl-monitor GPU 监控与运行日志](docs/assets/dashboard-gpu-logs.png)
+
+</details>
+
+---
+
 ## 核心特性
 
 - **平权轮询负载均衡 (Round-Robin)**：多节点流式代理转发，原生支持 SSE 流式输出、大文件传输与故障自动跳过重试。
