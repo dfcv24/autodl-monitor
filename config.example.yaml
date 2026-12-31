@@ -1,0 +1,40 @@
+# autodl-monitor example configuration
+# Copy to config.yaml (or use servers.json) and adjust to your environment.
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+  # Optional admin token for /_proxy/* and /dashboard (can also use AUTODL_MONITOR_TOKEN)
+  # admin_token: "change-me-to-a-strong-random-token"
+
+proxy:
+  health_check:
+    interval_seconds: 10.0
+    timeout_seconds: 2.0
+    failure_threshold: 3
+    check_type: "http"
+    path: "/health"
+  forward:
+    timeout_seconds: 120.0
+    retry_on_failure: true
+    max_retries: 2
+    verify_ssl: true
+  services:
+    - name: "svc1"
+      title: "Inference API"
+      ports: [8501]
+    - name: "svc2"
+      title: "Web UI"
+      ports: [8502]
+  backends:
+    - url: "ssh://connect.example.seetacloud.com:12345"
+      name: "autodl-4090-01"
+      check_type: "ssh"
+      ssh_user: "root"
+      tunnels:
+        - local_port: 8511
+          remote_port: 8501
+          service: "svc1"
+        - local_port: 8512
+          remote_port: 8502
+          service: "svc2"

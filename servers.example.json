@@ -1,0 +1,34 @@
+{
+  "services": [
+    {
+      "name": "svc1",
+      "title": "Service Group 1",
+      "ports": [8501]
+    },
+    {
+      "name": "svc2",
+      "title": "Service Group 2",
+      "ports": [8502]
+    }
+  ],
+  "backends": [
+    {
+      "url": "ssh://connect.example.seetacloud.com:12345",
+      "name": "autodl-gpu-01",
+      "check_type": "ssh",
+      "ssh_user": "root",
+      "tunnels": [
+        {
+          "local_port": 8511,
+          "remote_port": 8501,
+          "service": "svc1"
+        },
+        {
+          "local_port": 8512,
+          "remote_port": 8502,
+          "service": "svc2"
+        }
+      ]
+    }
+  ]
+}

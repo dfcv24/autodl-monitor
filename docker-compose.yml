@@ -1,0 +1,15 @@
+services:
+  autodl-monitor:
+    build: .
+    container_name: autodl-monitor
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      # Set a strong random token if exposing beyond localhost
+      AUTODL_MONITOR_TOKEN: "${AUTODL_MONITOR_TOKEN:-}"
+      AUTODL_MONITOR_LOG_DIR: "/data/logs"
+    volumes:
+      - ./data:/data
+      # Mount local SSH keys (read-only) for passwordless AutoDL GPU polling & tunnels
+      - ~/.ssh:/root/.ssh:ro
